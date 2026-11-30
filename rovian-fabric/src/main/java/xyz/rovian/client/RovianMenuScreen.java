@@ -86,7 +86,7 @@ public final class RovianMenuScreen extends Screen {
                 int bx = x + col * (cardW + gap);
                 int by = y + 94 + row * 104;
                 addRenderableWidget(action("BUY  ·  " + integer(item, "price", 0), b -> RovianApi.purchase(id),
-                        bx + 10, by + 65, Math.min(126, cardW - 20)));
+                        bx + 10, by + 40, Math.min(126, cardW - 20)));
             }
             addRenderableWidget(action("REFRESH", b -> RovianApi.refresh(), px + pw - 104, py + 18, 82));
         } else if (page == Page.COSMETICS) {
@@ -115,7 +115,8 @@ public final class RovianMenuScreen extends Screen {
                     minecraft.setScreen(new OptionsScreen(this, minecraft.options)),
                     x + 170, y + 158, 166));
         }
-        addRenderableWidget(Button.builder(Component.literal("×"), b -> minecraft.setScreen(parent))\n                .bounds(px + pw - 42, py + 15, 24, 24).build());
+        addRenderableWidget(Button.builder(Component.literal("×"), b -> minecraft.setScreen(parent))
+                .bounds(px + pw - 42, py + 15, 24, 24).build());
         if (RovianApi.items().isEmpty()) RovianApi.refresh();
     }
 
