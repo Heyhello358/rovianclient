@@ -68,8 +68,8 @@ public final class RovianMenuScreen extends Screen {
 
         int x = innerLeft(), y = innerTop(), w = innerWidth();
         if (page == Page.HOME) {
-            addRenderableWidget(action("OPEN STORE", b -> navigate(Page.SHOP), x + 2, y + 206, 132));
-            addRenderableWidget(action("LINK DISCORD", b -> RovianApi.startLink(), x + 144, y + 206, 142));
+            addRenderableWidget(action("OPEN STORE", b -> navigate(Page.SHOP), x + 2, y + 252, 132));
+            addRenderableWidget(action("LINK DISCORD", b -> RovianApi.startLink(), x + 144, y + 252, 142));
             addRenderableWidget(action("REFRESH", b -> RovianApi.refresh(), px + pw - 104, py + 18, 82));
         } else if (page == Page.PROFILE) {
             addRenderableWidget(action("START LINK", b -> RovianApi.startLink(), x + 18, y + 190, 132));
@@ -115,7 +115,7 @@ public final class RovianMenuScreen extends Screen {
                     minecraft.setScreen(new OptionsScreen(this, minecraft.options)),
                     x + 170, y + 158, 166));
         }
-        addRenderableWidget(action("×", b -> minecraft.setScreen(parent), px + pw - 37, py + 15, 24));
+        addRenderableWidget(Button.builder(Component.literal("×"), b -> minecraft.setScreen(parent))\n                .bounds(px + pw - 42, py + 15, 24, 24).build());
         if (RovianApi.items().isEmpty()) RovianApi.refresh();
     }
 
