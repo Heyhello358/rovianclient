@@ -97,7 +97,7 @@ public final class RovianMenuScreen extends Screen {
                 int col = i % 2, row = i / 2;
                 int cardW = (w - 12) / 2;
                 addRenderableWidget(action("EQUIP", b -> RovianApi.equip(id),
-                        x + col * (cardW + 12) + cardW - 94, y + 82 + row * 76, 80));
+                        x + col * (cardW + 12) + cardW - 94, y + 20 + row * 76, 80));
             }
             addRenderableWidget(action("OPEN STORE", b -> navigate(Page.SHOP), x + 4, y + 392, 132));
             addRenderableWidget(action("REFRESH", b -> RovianApi.refresh(), px + pw - 104, py + 18, 82));
